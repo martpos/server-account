@@ -37,7 +37,7 @@ export const updatePicture = async (req, res) => {
     await CredsProfile.findByIdAndUpdate(data._id, { picture });
 
     return res.json({
-      message: "Your Photo has been updated",
+      message: "Your photo has been uploaded successfully",
       status: 200,
     });
   } catch (error) {
