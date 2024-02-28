@@ -8,10 +8,10 @@ export const config = cloudinary.config({
 
 export const uploadImage = async (filePath) => {
   return await cloudinary.uploader.upload(filePath, {
-    folder: "photos",
-    width: 320,
-    height: 320,
-    crop: "fill",
+    transformation: [
+      { height: 700, width: 700, crop: "fill" },
+      { quality: "auto:best" },
+    ],
   });
 };
 
