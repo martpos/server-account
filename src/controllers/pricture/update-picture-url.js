@@ -1,16 +1,24 @@
-import profile_user from "../../schemas/creds-profile.js";
+import { deleteImage } from "../../libs/cloudinary.js";
+import credsProfile from "../../schemas/creds-profile.js";
 
 export const updatePictureURL = async (req, res) => {
   const { id } = req.params;
+  const data = await credsProfile.findById(id);
+
   const { url } = req.body;
-  const data = {
+  const avatar = {
     picture: {
       url,
+      public_id: "@avatar-mart",
+      status: true,
     },
   };
-  await profile_user.findOneAndUpdate({ createdBy: id }, data, { new: true });
+  if (data.picture.status === true) {
+    await deleteImage(data.picture.public_id);
+  }
+  await credsProfile.findByIdAndUpdate(data._id, avatar, { new: true });
   return res.json({
-    message: "Your information has been updated",
+    message: "Your avatar has been updated",
     status: 200,
   });
 };
