@@ -1,4 +1,4 @@
-import { ConnectionDB } from "./data-base.js";
+import { ConnectionDB } from "./mongodb.js";
 import * as dotenv from "dotenv";
 import app from "./app.js";
 
