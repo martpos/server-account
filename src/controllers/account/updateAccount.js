@@ -5,16 +5,17 @@ export const updateAccount = async (req, res) => {
     const { name, last_name, username, person, country, email, auth } =
       req.body;
 
-    const usernameFound = await account.findOne({ username: username });
-
-    if (
-      (usernameFound.username === username &&
-        usernameFound.auth.id === auth.id) === false
-    ) {
-      return res.json({
-        message: "Username not available",
-        status: 409,
-      });
+    if (username !== undefined) {
+      const usernameFound = await account.findOne({ username: username });
+      if (
+        (usernameFound.username === username &&
+          usernameFound.auth.id === auth.id) === false
+      ) {
+        return res.json({
+          message: "Username not available",
+          status: 409,
+        });
+      }
     }
 
     const dataUpdated = {
@@ -36,10 +37,7 @@ export const updateAccount = async (req, res) => {
   } catch (error) {
     return res.json({
       status: 500,
-      message: {
-        success: null,
-        error: error.message,
-      },
+      message: error.message,
     });
   }
 };
