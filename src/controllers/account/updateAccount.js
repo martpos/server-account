@@ -7,7 +7,10 @@ export const updateAccount = async (req, res) => {
 
     const usernameFound = await account.findOne({ username: username });
 
-    if (usernameFound) {
+    if (
+      (usernameFound.username === username &&
+        usernameFound.auth.id === auth.id) === false
+    ) {
       return res.json({
         message: "Username not available",
         status: 409,
