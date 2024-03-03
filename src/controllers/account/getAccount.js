@@ -11,8 +11,6 @@ export const getAccount = async (req, res) => {
 
     const data = await account.findOne({ "auth.id": auth.id });
 
-    console.log(data);
-
     const not_image =
       "https://res.cloudinary.com/jeffersoncloud/image/upload/v1709414821/avatars-mart/bbnqrcaithflzingndk8.svg";
 

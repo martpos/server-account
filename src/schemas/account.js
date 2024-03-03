@@ -17,6 +17,7 @@ const account_model = new Schema(
     },
     username: {
       type: String,
+      unique: true,
       required: false,
       default: "",
     },
