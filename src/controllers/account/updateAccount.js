@@ -5,12 +5,11 @@ export const updateAccount = async (req, res) => {
     const { name, last_name, username, person, country, email, auth } =
       req.body;
 
-    if (username !== undefined) {
-      const usernameFound = await account.findOne({ username: username });
-      if (
-        (usernameFound.username === username &&
-          usernameFound.auth.id === auth.id) === false
-      ) {
+    console.log(username);
+
+    if (username) {
+      const usernameFound = await account.findOne({ username });
+      if (usernameFound && usernameFound.auth.id !== auth.id) {
         return res.json({
           message: "Username not available",
           status: 409,
@@ -27,17 +26,28 @@ export const updateAccount = async (req, res) => {
       email,
     };
 
-    await account.findOneAndUpdate({ "auth.id": auth.id }, dataUpdated, {
-      new: true,
-    });
+    const updatedAccount = await account.findOneAndUpdate(
+      { "auth.id": auth.id },
+      dataUpdated,
+      { new: true }
+    );
+
+    if (!updatedAccount) {
+      return res.json({
+        message: "Account not found",
+        status: 404,
+      });
+    }
+
     return res.json({
       message: "Your information has been updated",
       status: 200,
     });
   } catch (error) {
-    return res.json({
+    console.log(error);
+    return res.status(500).json({
       status: 500,
-      message: error.message,
+      message: "Internal server error",
     });
   }
 };
