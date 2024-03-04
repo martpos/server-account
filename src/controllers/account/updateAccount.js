@@ -5,8 +5,6 @@ export const updateAccount = async (req, res) => {
     const { name, last_name, username, person, country, email, auth } =
       req.body;
 
-    console.log(username);
-
     if (username) {
       const usernameFound = await account.findOne({ username });
       if (usernameFound && usernameFound.auth.id !== auth.id) {
@@ -44,7 +42,6 @@ export const updateAccount = async (req, res) => {
       status: 200,
     });
   } catch (error) {
-    console.log(error);
     return res.status(500).json({
       status: 500,
       message: "Internal server error",
