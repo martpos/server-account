@@ -1,7 +1,13 @@
 import account from "../../schemas/account.js";
 import { v4 as v4id } from "uuid";
+import geoip from "geoip-lite";
 
 export const getAccount = async (req, res) => {
+  console.log(req.clientIP);
+
+  const ip = req.clientIP;
+  const geo = geoip.lookup(ip);
+  console.log(geo);
   try {
     const { auth, name } = req.body;
 
@@ -19,6 +25,7 @@ export const getAccount = async (req, res) => {
       const newAccount = new account({
         id: generated_id,
         name,
+        username: generated_id,
         image: {
           url: not_image,
           id: "@mart no image",
