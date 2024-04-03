@@ -18,6 +18,8 @@ const corsJson = {
     origin: ["http://localhost:3000"],
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
+    allowedHeaders: ["Authorization", "Content-Type", "Content-Length"],
+    exposedHeaders: ["Content-Range", "X-Content-Range"],
 };
 app.use((0, cors_1.default)(corsJson));
 app.use(express_1.default.json());

@@ -17,7 +17,6 @@ export const verifyToken = async (
     secret: secretKey,
   });
   console.log(req.cookies);
-  console.log(req);
   if (decoded === null) {
     res.json({ message: "No session token" });
     return;
