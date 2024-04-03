@@ -14,5 +14,5 @@ const welcome = {
 account.get("/", (req, res) => res.json(welcome));
 account.post("/getAccount", getAccount);
 account.put("/updateAccount", updateAccount);
-account.put("/updateImageAccount/:id", updateImageAccount);
+account.put("/updateImageAccount", updateImageAccount);
 account.put("/updateImageAccountUrl", updateImageAccountUrl);

@@ -4,8 +4,7 @@ import fs from "fs-extra";
 
 export const updateImageAccount = async (req, res) => {
   try {
-    const { id } = req.params;
-    const data = await account.findOne({ "auth.id": id });
+    const data = await account.findOne({ "auth.id": req.user.id });
 
     if (req.files === null) {
       return res.json({
@@ -29,7 +28,11 @@ export const updateImageAccount = async (req, res) => {
         id: result.public_id,
       };
     }
-    await account.findOneAndUpdate({ "auth.id": id }, { image }, { new: true });
+    await account.findOneAndUpdate(
+      { "auth.id": req.user.id },
+      { image },
+      { new: true }
+    );
 
     return res.json({
       message: "Your photo has been uploaded successfully",
