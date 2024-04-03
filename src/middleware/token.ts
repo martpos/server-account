@@ -21,6 +21,5 @@ export const verifyToken = async (
     return;
   }
   req.user = decoded.user as user;
-  console.log(req.user);
   next();
 };
