@@ -1,12 +1,14 @@
-import account from "../../schemas/account.js";
+import { Response } from "express";
+import { Req } from "../../models";
+import account from "../../schemas/account";
 
-export const updateAccount = async (req, res) => {
+export const updateAccount = async (req: Req, res: Response) => {
   try {
     const { name, last_name, username, person, country, email } = req.body;
 
     if (username) {
       const usernameFound = await account.findOne({ username });
-      if (usernameFound && usernameFound.auth.id !== req.user?.id) {
+      if (usernameFound && usernameFound?.auth?.id !== req.user?.id) {
         return res.json({
           message: "Username not available",
           status: 409,

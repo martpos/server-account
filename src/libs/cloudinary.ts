@@ -6,7 +6,7 @@ export const config = cloudinary.config({
   api_secret: "XBZuQH9IA5WW2u6-Uw7yaK6xtts",
 });
 
-export const uploadImage = async (filePath) => {
+export const uploadImage = async (filePath: string) => {
   return await cloudinary.uploader.upload(filePath, {
     folder: "images_mart",
     transformation: [
@@ -16,6 +16,6 @@ export const uploadImage = async (filePath) => {
   });
 };
 
-export const deleteImage = async (id) => {
+export const deleteImage = async (id: string) => {
   return await cloudinary.uploader.destroy(id);
 };

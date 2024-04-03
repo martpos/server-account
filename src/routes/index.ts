@@ -4,14 +4,14 @@ import {
   updateAccount,
   updateImageAccount,
   updateImageAccountUrl,
-} from "../controllers/index.js";
+} from "../controllers";
 
 export const account = Router();
 const welcome = {
   message: "Welcome to api mart pos creds",
 };
 
-account.get("/", (req, res) => res.json(welcome));
+account.get("/", (_req, res) => res.json(welcome));
 account.post("/getAccount", getAccount);
 account.put("/updateAccount", updateAccount);
 account.put("/updateImageAccount", updateImageAccount);

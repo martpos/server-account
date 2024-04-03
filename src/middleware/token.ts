@@ -1,12 +1,17 @@
 import { decode } from "next-auth/jwt";
+import { Response, NextFunction } from "express";
 import * as dotenv from "dotenv";
+import { Req, user } from "../models";
 
 dotenv.config();
 
-export const verifyToken = async (req, res, next) => {
+export const verifyToken = async (
+  req: Req,
+  res: Response,
+  next: NextFunction
+) => {
   const token = req.cookies["next-auth.session-token"];
-  const secretKey = process.env.SECRET_KEY_TOKEN;
-  console.log({ token, secretKey });
+  const secretKey = process.env.SECRET_KEY_TOKEN as string;
   const decoded = await decode({
     token: token,
     secret: secretKey,
@@ -15,6 +20,7 @@ export const verifyToken = async (req, res, next) => {
     res.json({ message: "No session token" });
     return;
   }
-  req.user = decoded.user;
+  req.user = decoded.user as user;
+  console.log(req.user);
   next();
 };

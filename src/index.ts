@@ -1,6 +1,7 @@
-import { ConnectionDB } from "./mongodb.js";
+import { ConnectionDB } from "./mongodb";
+
 import * as dotenv from "dotenv";
-import app from "./app.js";
+import app from "./app";
 
 ConnectionDB();
 dotenv.config();

@@ -1,19 +1,17 @@
 import express from "express";
-import cors from "cors";
+import cors, { CorsOptions } from "cors";
 import fileupload from "express-fileupload";
 import cookieParser from "cookie-parser";
-import { account } from "./routes/index.js";
-import { verifyToken } from "./middleware/token.js";
+import { account } from "./routes";
+import { verifyToken } from "./middleware/token";
 
 const app = express();
 const fileuploadJson = {
   useTempFiles: true,
   tempFileDir: "./photos",
 };
-const corsJson = {
-  origin: {
-    global,
-  },
+const corsJson: CorsOptions = {
+  origin: ["http://localhost:3000"],
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   credentials: true,
 };

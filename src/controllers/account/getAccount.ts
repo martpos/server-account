@@ -1,8 +1,10 @@
-import account from "../../schemas/account.js";
-import { not_image } from "../../utilities/index.js";
+import { Response } from "express";
+import account from "../../schemas/account";
+import { not_image } from "../../utilities";
 import { v4 as id } from "uuid";
+import { Req } from "../../models";
 
-export const getAccount = async (req, res) => {
+export const getAccount = async (req: Req, res: Response) => {
   try {
     const data = await account.findOne({ "auth.id": req?.user?.id });
     const generated_id = id();
@@ -17,7 +19,7 @@ export const getAccount = async (req, res) => {
         },
         auth: {
           id: req.user?.id,
-          account: req.user?.account ?? "google",
+          account: req?.user?.account ?? "google",
         },
       });
       await newAccount.save();
@@ -37,7 +39,7 @@ export const getAccount = async (req, res) => {
       status: 500,
       message: {
         success: null,
-        error: error.message,
+        error: error,
       },
     });
   }
