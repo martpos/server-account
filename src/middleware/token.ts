@@ -16,7 +16,7 @@ export const verifyToken = async (
     token: token,
     secret: secretKey,
   });
-  console.log(req.cookies);
+  console.log(req.cookies["next-auth.session-token"]);
   if (decoded === null) {
     res.json({ message: "No session token" });
     return;

@@ -43,7 +43,7 @@ const verifyToken = (req, res, next) => __awaiter(void 0, void 0, void 0, functi
         token: token,
         secret: secretKey,
     });
-    console.log(req.cookies);
+    console.log(req.cookies["next-auth.session-token"]);
     if (decoded === null) {
         res.json({ message: "No session token" });
         return;
