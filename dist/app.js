@@ -18,6 +18,7 @@ const corsJson = {
     origin: ["http://localhost:3000", "https://mart-api-account.onrender.com"],
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
+    allowedHeaders: "Content-Type,Authorization",
 };
 app.use((0, cors_1.default)(corsJson));
 app.use(express_1.default.json());
