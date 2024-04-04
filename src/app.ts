@@ -11,7 +11,11 @@ const fileuploadJson = {
   tempFileDir: "./photos",
 };
 const corsJson: CorsOptions = {
-  origin: ["http://localhost:3000", "https://mart-api-account.onrender.com"],
+  origin: [
+    "http://localhost:3000",
+    "https://mart-api-account.onrender.com",
+    "http://127.0.0.1:5500",
+  ],
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   credentials: true,
   allowedHeaders: "Content-Type,Authorization",
