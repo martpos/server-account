@@ -37,13 +37,13 @@ const jwt_1 = require("next-auth/jwt");
 const dotenv = __importStar(require("dotenv"));
 dotenv.config();
 const verifyToken = (req, res, next) => __awaiter(void 0, void 0, void 0, function* () {
-    const token = req.cookies["next-auth.session-token"];
+    const token = req.headers.authorization;
     const secretKey = process.env.SECRET_KEY_TOKEN;
     const decoded = yield (0, jwt_1.decode)({
         token: token,
         secret: secretKey,
     });
-    console.log(req.cookies["next-auth.session-token"]);
+    console.log(req.headers);
     if (decoded === null) {
         res.json({ message: "No session token" });
         return;
