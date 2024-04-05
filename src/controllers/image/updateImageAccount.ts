@@ -44,10 +44,10 @@ export const updateImageAccount = async (req: Req, res: Response) => {
       message: "Your photo has been uploaded successfully",
       status: 200,
     });
-  } catch (error) {
+  } catch (error: any) {
     return res.json({
       status: 500,
-      message: error,
+      message: error.message,
     });
   }
 };

@@ -51,7 +51,7 @@ const updateImageAccount = (req, res) => __awaiter(void 0, void 0, void 0, funct
     catch (error) {
         return res.json({
             status: 500,
-            message: error,
+            message: error.message,
         });
     }
 });
