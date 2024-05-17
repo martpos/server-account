@@ -18,7 +18,7 @@ exports.config = cloudinary_1.v2.config({
 });
 const uploadImage = (filePath) => __awaiter(void 0, void 0, void 0, function* () {
     return yield cloudinary_1.v2.uploader.upload(filePath, {
-        folder: "images_mart",
+        folder: "account_mart",
         transformation: [
             { height: 700, width: 700, crop: "fill" },
             { quality: "auto:best" },
