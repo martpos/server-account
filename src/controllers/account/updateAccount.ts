@@ -8,7 +8,7 @@ export const updateAccount = async (req: Req, res: Response) => {
 
     if (username) {
       const usernameFound = await account.findOne({ username });
-      if (usernameFound && usernameFound?.auth?.id !== req.user?.id) {
+      if (usernameFound && usernameFound?.auth?.id !== req.auth.id) {
         return res.json({
           message: "Username not available",
           status: 409,
@@ -26,7 +26,7 @@ export const updateAccount = async (req: Req, res: Response) => {
     };
 
     const updatedAccount = await account.findOneAndUpdate(
-      { "auth.id": req.user?.id },
+      { "auth.id": req.auth.id },
       dataUpdated,
       { new: true }
     );

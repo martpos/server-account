@@ -5,7 +5,7 @@ import account from "../../schemas/account";
 
 export const updateImageAccountUrl = async (req: Req, res: Response) => {
   const { url } = req.body;
-  const data = await account.findOne({ "auth.id": req?.user?.id });
+  const data = await account.findOne({ "auth.id": req.auth.id });
 
   await deleteImage(data?.image?.id!);
   await account.findByIdAndUpdate(

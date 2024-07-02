@@ -3,23 +3,25 @@ import account from "../../schemas/account";
 import { not_image } from "../../utilities";
 import { v4 as id } from "uuid";
 import { Req } from "../../models";
+import { mid } from "@mart-dev/id";
 
 export const getAccount = async (req: Req, res: Response) => {
   try {
-    const data = await account.findOne({ "auth.id": req?.user?.id });
+    const data = await account.findOne({ "auth.id": req.auth.id });
     const generated_id = id();
     if (data === null) {
       const newAccount = new account({
         id: generated_id,
-        name: req.user?.name,
+        name:
+          "User_" + mid({ prefix: "", length: 10, charactersSet: "numbers" }),
         username: generated_id,
         image: {
           url: not_image,
           id: "@mart no image",
         },
         auth: {
-          id: req.user?.id,
-          account: req?.user?.account ?? "google",
+          id: req.auth.id,
+          account: "mart",
         },
       });
       await newAccount.save();
