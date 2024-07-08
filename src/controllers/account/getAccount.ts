@@ -7,6 +7,7 @@ import { mid } from "@mart-dev/id";
 
 export const getAccount = async (req: Req, res: Response) => {
   try {
+    const { jwt } = req.body;
     const data = await account.findOne({ "auth.id": req.auth.id });
     const generated_id = id();
     if (data === null) {
@@ -28,6 +29,17 @@ export const getAccount = async (req: Req, res: Response) => {
       return res.json({
         status: 204,
         message: "Account saved successfully",
+      });
+    }
+
+    if (jwt) {
+      return res.json({
+        account: {
+          name: data.name,
+          image: data.image?.url,
+        },
+        status: 204,
+        message: "Information found successfully",
       });
     }
 
