@@ -6,7 +6,7 @@ import fs from "fs-extra";
 
 export const updateImageAccount = async (req: Req, res: Response) => {
   try {
-    const data = await account.findOne({ "auth.id": req?.user?.id });
+    const data = await account.findOne({ "auth.id": req.auth.id });
 
     if (!req.files || !req.files.photo) {
       return res.json({
@@ -35,7 +35,7 @@ export const updateImageAccount = async (req: Req, res: Response) => {
       };
     }
     await account.findOneAndUpdate(
-      { "auth.id": req?.user?.id },
+      { "auth.id": req.auth.id },
       { image },
       { new: true }
     );
