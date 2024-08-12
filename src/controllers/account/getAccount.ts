@@ -8,13 +8,13 @@ import { mid } from "@mart-dev/id";
 export const getAccount = async (req: Req, res: Response) => {
   try {
     const { jwt } = req.body;
+    const { name } = req.query;
     const data = await account.findOne({ "auth.id": req.auth.id });
     const generated_id = id();
     if (data === null) {
       const newAccount = new account({
         id: generated_id,
-        name:
-          "User_" + mid({ prefix: "", length: 10, charactersSet: "numbers" }),
+        name: name ??  mid({ prefix: "User", length: 5, charactersSet: "numbers" }),
         username: generated_id,
         image: {
           url: not_image,
