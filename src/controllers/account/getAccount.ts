@@ -15,7 +15,7 @@ export const getAccount = async (req: Req, res: Response) => {
       const newAccount = new account({
         id: generated_id,
         name: name ??  mid({ prefix: "User", length: 5, charactersSet: "numbers" }),
-        username: generated_id,
+        username:  mid({ prefix: name, length: 5, charactersSet: "numbers" }) ,
         image: {
           url: not_image,
           id: "@mart no image",
